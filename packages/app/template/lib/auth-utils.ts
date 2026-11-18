@@ -1,6 +1,7 @@
 import { createServiceRoleClient } from "@/lib/supabase"
 import { createSupabaseServerClient } from "@/lib/supabase/server"
 import { cookies } from "next/headers"
+import { connection } from "next/server"
 import { cache } from "react"
 import { isPlatformRole, type PlatformRole } from "@/lib/platform-types"
 
@@ -96,6 +97,9 @@ export const getPreferredWorkspaceId = cache(async function getPreferredWorkspac
 })
 
 export const getCurrentUserAccess = cache(async function getCurrentUserAccess(): Promise<UserAccess | null> {
+  // Let Next.js stop prerendering before the access error handler runs.
+  await connection()
+
   try {
     const { data, error } = await (await createSupabaseServerClient()).auth.getUser()
     if (error || !data.user) return null
