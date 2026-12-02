@@ -297,12 +297,15 @@ export function SignupForm({ backHref = "/", initialConfirmationMessage = "", lo
             <span className={styles.icon} aria-hidden="true"><StatusIcon size={22} strokeWidth={1.75} /></span>
             <div className={styles.copy}>
               <h1 id="signup-confirmation-title">{getTranslation(expired ? "auth.confirmationExpiredTitle" : "auth.confirmEmail")}</h1>
-              <p>{getTranslation(expired ? "auth.confirmationExpiredDescription" : email ? "auth.confirmEmailDescription" : "auth.confirmEmailOpenLink")}</p>
+              <p>{getTranslation(expired ? "auth.confirmationExpiredDescription" : "auth.confirmEmailDescription")}</p>
             </div>
           </div>
 
           {email && <p className={styles.address} aria-label={getTranslation("auth.confirmEmailDestination")}><bdi>{email}</bdi></p>}
           {alert}
+          <Link className={`${styles.secondary} ${styles.signIn}`} href={`/login?redirect=${encodeURIComponent(redirectPath)}`}>
+            {getTranslation("auth.signInAction")}
+          </Link>
           {!expired && emailAppUrl && (
             <a className={styles.primary} href={emailAppUrl} target="_blank" rel="noopener noreferrer">
               {getTranslation(localInbox ? "auth.openDevelopmentInbox" : "auth.openEmailApp")}
@@ -321,9 +324,8 @@ export function SignupForm({ backHref = "/", initialConfirmationMessage = "", lo
           ))}
 
           {!expired && (
-            <p className={styles.status} role="status">
-              {continuing ? <LoaderCircle className={styles.spinner} size={15} aria-hidden="true" /> : <span className={styles.statusDot} aria-hidden="true" />}
-              {getTranslation(continuing ? "auth.openingWorkspace" : "auth.waitingForConfirmation")}
+            <p className={continuing ? styles.status : "sr-only"} role="status">
+              {continuing && <><LoaderCircle className={styles.spinner} size={15} aria-hidden="true" />{getTranslation("auth.openingWorkspace")}</>}
             </p>
           )}
 
@@ -334,9 +336,6 @@ export function SignupForm({ backHref = "/", initialConfirmationMessage = "", lo
             <button type="button" className={styles.secondary} onClick={useDifferentEmail} disabled={resending || continuing}>
               {getTranslation(email ? "auth.changeEmailAddress" : "auth.createAccountAction")}
             </button>
-            <Link className={styles.secondary} href={`/login?redirect=${encodeURIComponent(redirectPath)}`}>
-              {getTranslation("auth.signInAction")}
-            </Link>
           </div>
         </div>
       </AuthShell>

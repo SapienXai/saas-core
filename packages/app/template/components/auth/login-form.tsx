@@ -11,6 +11,12 @@ import { SocialAuthButtons } from "@/components/auth/social-auth-buttons"
 import { PasswordField } from "@/components/auth/password-field"
 import { useLanguage } from "@/context/language-context"
 
+function signInErrorTranslation(code: string) {
+  if (code === "invalid_credentials") return "auth.errors.invalidCredentials"
+  if (code === "service_unavailable") return "auth.errors.serviceUnavailable"
+  return "auth.errors.generic"
+}
+
 export function LoginForm({ backHref = "/" }: { backHref?: string } = {}) {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -34,7 +40,7 @@ export function LoginForm({ backHref = "/" }: { backHref?: string } = {}) {
     } else if (message === "invalid_confirmation" || message?.toLowerCase().includes("confirmation link")) {
       setError(getTranslation("auth.errors.invalidConfirmation"))
     } else if (message) {
-      setError(getTranslation("auth.errors.generic"))
+      setError(getTranslation(signInErrorTranslation(message)))
     }
   }, [getTranslation])
 
@@ -60,9 +66,7 @@ export function LoginForm({ backHref = "/" }: { backHref?: string } = {}) {
         } catch {
           // Use the existing generic message for non-JSON error responses.
         }
-        setError(errorCode === "service_unavailable"
-          ? getTranslation("auth.errors.serviceUnavailable")
-          : getTranslation("auth.errors.generic"))
+        setError(getTranslation(signInErrorTranslation(errorCode)))
         setSubmitting(false)
         return
       }

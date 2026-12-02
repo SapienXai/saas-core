@@ -15,9 +15,9 @@ export const en = {
     workspaceAccess: "workspace access", wrongAccount: "This invitation was sent to {invited}, but you are signed in as {current}.",
   },
   auth: {
-    alreadyHaveAccount: "Already have an account?", authNavigation: "Authentication navigation", backToSignIn: "Back to sign in", backToWelcome: "Back to welcome", confirmEmail: "Check your inbox.", confirmEmailDestination: "Confirmation email destination",
-    confirmEmailDescription: "If this address can be registered, you’ll receive a verification link.", confirmEmailOpenLink: "Open the verification link in your email to continue.", confirmationExpiredDescription: "Request a new link to continue.", confirmationExpiredTitle: "This link is invalid or expired.",
-    changeEmailAddress: "Change email address", didNotReceiveEmail: "Didn’t receive the email?", openEmailApp: "Open email app", openingWorkspace: "Email confirmed. Opening your workspace…", resendCountdown: "Resend in {seconds}s", waitingForConfirmation: "Waiting for confirmation…",
+    alreadyHaveAccount: "Already have an account?", authNavigation: "Authentication navigation", backToSignIn: "Back to sign in", backToWelcome: "Back to welcome", confirmEmail: "Continue with your email", confirmEmailDestination: "Confirmation email destination",
+    confirmEmailDescription: "If you already have an account, check your password and sign in. For a new account, open the verification link in your email.", confirmationExpiredDescription: "Request a new link to continue.", confirmationExpiredTitle: "This link is invalid or expired.",
+    changeEmailAddress: "Change email address", didNotReceiveEmail: "Didn’t receive the email?", openEmailApp: "Open email app", openingWorkspace: "Email confirmed. Opening your workspace…", resendCountdown: "Resend in {seconds}s",
     confirmPassword: "Confirm password", continueWithGoogle: "Continue with Google", createAccount: "Create an account", dontHaveAccount: "Don’t have an account?",
     creatingAccount: "Creating account…", description: "Your workspace, managed in one place.", divider: "or continue with email",
     email: "Email", footnote: "SAAS CORE · BUILT FOR TEAMS", forgotPassword: "Forgot password?", growConfidence: "One place to manage it all",
@@ -38,7 +38,7 @@ export const en = {
     useAnotherEmail: "Use another email", welcomeBack: "Welcome back", welcomeTitle: "Build your SaaS\nfaster.", welcomeDescription: "Launch products, manage teams, and\nscale from one powerful core platform.",
     errors: {
       generic: "We could not complete that request. Please try again.", googleUnavailable: "Google sign-in is not available yet. Please use email and password, or try again later.",
-      invalidConfirmation: "This confirmation link is invalid or has expired.", invalidReset: "This reset link is invalid or has expired. Request a new one and try again.",
+      invalidConfirmation: "This confirmation link is invalid or has expired.", invalidCredentials: "The email or password is incorrect.", invalidReset: "This reset link is invalid or has expired. Request a new one and try again.",
       oauthExchangeFailed: "Google sign-in could not be completed. Please start the login again.", oauthFailed: "Google sign-in was cancelled or rejected. Please try again.",
       oauthSessionMissing: "Google sign-in completed, but the session could not be saved. Please try again.", passwordLength: "Use at least 8 characters.",
       passwordMismatch: "Passwords do not match.", resendFailed: "We could not resend the confirmation email. Please try again.",

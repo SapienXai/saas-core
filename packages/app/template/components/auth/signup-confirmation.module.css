@@ -108,14 +108,6 @@
   line-height: 1.4;
 }
 
-.statusDot {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--saas-core-auth-accent);
-}
-
 .spinner {
   flex: none;
   color: var(--saas-core-auth-accent);
@@ -142,6 +134,11 @@
   padding-inline: 4px;
   color: var(--saas-core-auth-text);
   font-size: 0.8125rem;
+}
+
+.signIn {
+  border: 1px solid var(--saas-core-auth-line);
+  font-size: 0.875rem;
 }
 
 .secondary:hover:not(:disabled) {

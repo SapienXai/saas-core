@@ -36,9 +36,12 @@ export async function POST(request: Request) {
     const result = await neonAuthPost(request, "sign-in/email", { email, password })
     if (!result.ok) {
       const payload = await result.json().catch(() => null)
-      const code = payload?.code === "EMAIL_NOT_VERIFIED" ? "email_not_confirmed" : "invalid_credentials"
+      let code = "sign_in_failed"
+      if (payload?.code === "INVALID_EMAIL_OR_PASSWORD") code = "invalid_credentials"
+      if (payload?.code === "EMAIL_NOT_VERIFIED") code = "email_not_confirmed"
+      if (result.status >= 500) code = "service_unavailable"
       if (isFormRequest) return NextResponse.redirect(new URL(`/login?redirect=${encodeURIComponent(redirect)}&error=${code}`, requestUrl), 303)
-      return NextResponse.json({ error: code }, { status: result.status === 429 ? 429 : 401 })
+      return NextResponse.json({ error: code }, { status: result.status >= 500 || result.status === 429 ? result.status : 401 })
     }
     return copyAuthCookies(result, isFormRequest
       ? NextResponse.redirect(new URL(`/auth/continue?redirect=${encodeURIComponent(redirect)}`, requestUrl), 303)
@@ -76,11 +79,13 @@ export async function POST(request: Request) {
   })
   const { error } = await supabase.auth.signInWithPassword({ email, password })
   if (error) {
-    const errorCode = error.message.toLowerCase().includes("email not confirmed")
-      ? "email_not_confirmed"
-      : "invalid_credentials"
+    let errorCode = "sign_in_failed"
+    if (error.code === "invalid_credentials") errorCode = error.code
+    if (error.code === "email_not_confirmed" || error.message.toLowerCase().includes("email not confirmed")) errorCode = "email_not_confirmed"
+    if (error.status && error.status >= 500) errorCode = "service_unavailable"
     if (isFormRequest) return NextResponse.redirect(new URL(`/login?redirect=${encodeURIComponent(redirect)}&error=${errorCode}`, requestUrl), 303)
-    return NextResponse.json({ error: errorCode }, { status: 401 })
+    const status = error.status && (error.status >= 500 || error.status === 429) ? error.status : 401
+    return NextResponse.json({ error: errorCode }, { status })
   }
 
   // @supabase/ssr persists the signed-in session from its auth-state
