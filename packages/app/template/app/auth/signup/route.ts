@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { createSupabaseAuthServerClient } from "@/lib/supabase/server"
 import { usesNeonBackend } from "@/lib/backend"
-import { neonAuthOrigin, neonAuthPost } from "@/lib/neon/auth"
+import { copyAuthCookies, neonAuthOrigin, neonAuthPost } from "@/lib/neon/auth"
 import { safeInternalRedirect } from "@/lib/account-state"
 import { getAuthRedirectUrl, getRequestUrl } from "@/lib/request-url"
 import { getProductOnboardingPath, isDeferredWorkspaceProvisioning } from "@/lib/product-config"
@@ -35,7 +35,17 @@ export async function POST(request: Request) {
   }
 
   if (usesNeonBackend()) {
-    const callbackURL = new URL(`/auth/continue?redirect=${encodeURIComponent(redirect)}`, neonAuthOrigin())
+    const continuation = `/auth/continue?redirect=${encodeURIComponent(redirect)}`
+    // Use the normal credential and rate-limit checks. Only a successful login
+    // can distinguish a returning account from a registration attempt.
+    const signIn = await neonAuthPost(request, "sign-in/email", { email, password })
+    if (signIn.ok) {
+      const response = isFormRequest
+        ? NextResponse.redirect(new URL(continuation, requestUrl), 303)
+        : NextResponse.json({ ok: true, signedIn: true })
+      return copyAuthCookies(signIn, response)
+    }
+    const callbackURL = new URL(continuation, neonAuthOrigin())
     const result = await neonAuthPost(request, "sign-up/email", { email, password, name: email.split("@")[0], callbackURL: callbackURL.href })
     if (!result.ok) {
       const code = result.status === 429 ? "email_rate_limited" : "create_failed"

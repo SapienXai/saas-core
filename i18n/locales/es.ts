@@ -6,7 +6,7 @@ const spanishTranslations: Record<string, string> = {
   "Appearance": "Apariencia", "System": "Sistema", "Light": "Claro", "Dark": "Oscuro",
   "Close": "Cerrar", "Please enter a valid email address.": "Introduce una dirección de correo electrónico válida.", "Loading…": "Cargando…", "Updating…": "Actualizando…", "Next": "Siguiente", "Previous": "Anterior", "Language": "Idioma",
   "Already have an account?": "¿Ya tienes una cuenta?", "Back to sign in": "Volver a iniciar sesión", "Check your inbox.": "Revisa tu bandeja de entrada.",
-  "We’ve sent a verification link to": "Hemos enviado un enlace de verificación a", "This link is invalid or expired.": "Este enlace no es válido o ha caducado.", "Request a new link to continue.": "Solicita un enlace nuevo para continuar.",
+  "If this address can be registered, you’ll receive a verification link.": "Si esta dirección se puede registrar, recibirás un enlace de verificación.", "This link is invalid or expired.": "Este enlace no es válido o ha caducado.", "Request a new link to continue.": "Solicita un enlace nuevo para continuar.",
   "Open Mailpit": "Abrir Mailpit",
   "Open the verification link in your email to continue.": "Abre el enlace de verificación de tu correo para continuar.",
   "Change email address": "Cambiar dirección de correo", "Didn’t receive the email?": "¿No recibiste el correo?", "Open email app": "Abrir la aplicación de correo", "Email confirmed. Opening your workspace…": "Correo confirmado. Abriendo tu espacio de trabajo…", "Resend in {seconds}s": "Reenviar en {seconds}s", "Waiting for confirmation…": "Esperando la confirmación…", "or": "o",

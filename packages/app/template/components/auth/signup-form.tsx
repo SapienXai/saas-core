@@ -207,6 +207,13 @@ export function SignupForm({ backHref = "/", initialConfirmationMessage = "", lo
         setSubmitting(false)
         return
       }
+      const outcome = await response.json() as { signedIn?: boolean }
+      if (outcome.signedIn) {
+        window.sessionStorage.removeItem("saas-core.signup.email")
+        window.sessionStorage.removeItem("saas-core.signup.sentAt")
+        window.location.replace(`/auth/continue?redirect=${encodeURIComponent(redirectPath)}`)
+        return
+      }
       window.sessionStorage.setItem("saas-core.signup.sentAt", String(Date.now()))
       // Keep the confirmation screen on a real document navigation so the
       // browser does not retain a stale form tree after the auth request.
@@ -327,6 +334,9 @@ export function SignupForm({ backHref = "/", initialConfirmationMessage = "", lo
             <button type="button" className={styles.secondary} onClick={useDifferentEmail} disabled={resending || continuing}>
               {getTranslation(email ? "auth.changeEmailAddress" : "auth.createAccountAction")}
             </button>
+            <Link className={styles.secondary} href={`/login?redirect=${encodeURIComponent(redirectPath)}`}>
+              {getTranslation("auth.signInAction")}
+            </Link>
           </div>
         </div>
       </AuthShell>

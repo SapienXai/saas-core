@@ -6,7 +6,7 @@ const turkishTranslations: Record<string, string> = {
   "Appearance": "Görünüm", "System": "Sistem", "Light": "Açık", "Dark": "Koyu",
   "Close": "Kapat", "Loading…": "Yükleniyor…", "Updating…": "Güncelleniyor…", "Next": "İleri", "Previous": "Önceki", "Language": "Dil",
   "Already have an account?": "Zaten hesabınız var mı?", "Back to sign in": "Girişe dön", "Check your inbox.": "Gelen kutunuzu kontrol edin.",
-  "We’ve sent a verification link to": "Şu adrese doğrulama bağlantısı gönderdik:", "This link is invalid or expired.": "Bu bağlantı geçersiz veya süresi dolmuş.", "Request a new link to continue.": "Devam etmek için yeni bir bağlantı isteyin.",
+  "If this address can be registered, you’ll receive a verification link.": "Bu adresle kayıt olunabiliyorsa bir doğrulama bağlantısı alacaksınız.", "This link is invalid or expired.": "Bu bağlantı geçersiz veya süresi dolmuş.", "Request a new link to continue.": "Devam etmek için yeni bir bağlantı isteyin.",
   "{product} home": "{product} ana sayfası",
   "Open Mailpit": "Mailpit’i aç",
   "Open the verification link in your email to continue.": "Devam etmek için e-postanızdaki doğrulama bağlantısını açın.",

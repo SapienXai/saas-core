@@ -16,7 +16,7 @@ export const en = {
   },
   auth: {
     alreadyHaveAccount: "Already have an account?", authNavigation: "Authentication navigation", backToSignIn: "Back to sign in", backToWelcome: "Back to welcome", confirmEmail: "Check your inbox.", confirmEmailDestination: "Confirmation email destination",
-    confirmEmailDescription: "We’ve sent a verification link to", confirmEmailOpenLink: "Open the verification link in your email to continue.", confirmationExpiredDescription: "Request a new link to continue.", confirmationExpiredTitle: "This link is invalid or expired.",
+    confirmEmailDescription: "If this address can be registered, you’ll receive a verification link.", confirmEmailOpenLink: "Open the verification link in your email to continue.", confirmationExpiredDescription: "Request a new link to continue.", confirmationExpiredTitle: "This link is invalid or expired.",
     changeEmailAddress: "Change email address", didNotReceiveEmail: "Didn’t receive the email?", openEmailApp: "Open email app", openingWorkspace: "Email confirmed. Opening your workspace…", resendCountdown: "Resend in {seconds}s", waitingForConfirmation: "Waiting for confirmation…",
     confirmPassword: "Confirm password", continueWithGoogle: "Continue with Google", createAccount: "Create an account", dontHaveAccount: "Don’t have an account?",
     creatingAccount: "Creating account…", description: "Your workspace, managed in one place.", divider: "or continue with email",
